@@ -201,12 +201,17 @@ function navigate(page,button){
 }
 
 async function login(){
- $("authStatus").textContent="Подключаем Google...";
- const {error}=await db.auth.signInWithOAuth({
-  provider:"google",
-  options:{redirectTo:location.origin+location.pathname}
- });
- if(error) $("authStatus").textContent="Ошибка входа: "+error.message;
+  const {error}=await supabase.auth.signInWithOAuth({
+    provider:"google",
+    options:{
+      redirectTo:window.location.origin+window.location.pathname
+    }
+  });
+
+  if(error){
+    console.error("Google login error:",error);
+    alert("Ошибка входа: "+error.message);
+  }
 }
 
 async function logout(){
