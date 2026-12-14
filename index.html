@@ -6,19 +6,19 @@
 <title>NFO</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#f5f5f7;--card:#fff;--text:#171717;--muted:#85858d;--line:#e9e9ed;--accent:#6555dc;--soft:#f0efff}
+:root{--bg:#f5f5f7;--card:#fff;--text:#171717;--muted:#85858d;--line:#e9e9ed;--accent:#238b57;--soft:#e9f5ee}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,textarea,input{font:inherit}button{cursor:pointer}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
 .app{max-width:1250px;margin:auto;display:grid;grid-template-columns:220px minmax(0,650px) 250px;gap:25px;padding:24px 18px}
 .sidebar{position:sticky;top:20px;height:calc(100vh - 40px);display:flex;flex-direction:column}
 .brand{display:flex;align-items:center;gap:12px;padding:10px 12px 30px;font-size:23px;font-weight:800}
 .brand img{width:40px;height:40px;object-fit:contain}
 .nav{display:grid;gap:7px}
-.nav button{display:flex;align-items:center;gap:15px;width:100%;padding:13px 15px;border:0;border-radius:13px;background:transparent;color:#666;text-align:left;transition:.25s}
-.nav button:hover,.nav button.active{background:var(--soft);color:var(--accent)}
-.nav button.active{font-weight:700}
-.nav-icon{width:23px;text-align:center;font-size:20px}
+.nav button{display:flex;align-items:center;width:100%;padding:13px 15px;border:0;border-radius:13px;background:transparent;color:#666;text-align:left;transition:.25s}
+.nav button:hover{background:#e8eee9;color:#171717}
+.nav button.active{background:var(--soft);color:var(--accent);font-weight:700}
 .sidebar-bottom{margin-top:auto;color:var(--muted);font-size:12px;padding:15px}
 main{min-width:0}
 .topbar{display:flex;align-items:center;justify-content:space-between;margin:5px 0 22px}
@@ -27,10 +27,11 @@ main{min-width:0}
 .composer textarea{width:100%;border:0;outline:0;resize:vertical;min-height:75px;font-size:15px;background:transparent}
 .composer-footer{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .primary{background:var(--accent);color:white;border:0;border-radius:11px;padding:10px 17px;font-weight:650}
+.primary:hover{filter:brightness(.94)}
 .primary:disabled{opacity:.5;cursor:not-allowed}
 .muted{color:var(--muted);font-size:13px;line-height:1.5}
 .post-head{display:flex;align-items:center;gap:11px;margin-bottom:14px}
-.avatar{width:42px;height:42px;border-radius:50%;background:#e9e7fa;display:grid;place-items:center;overflow:hidden;font-weight:700;color:var(--accent);flex-shrink:0}
+.avatar{width:42px;height:42px;border-radius:50%;background:#e5f1e9;display:grid;place-items:center;overflow:hidden;font-weight:700;color:var(--accent);flex-shrink:0}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .post-author{font-size:14px;font-weight:700}
 .post-handle{font-size:12px;color:var(--muted);margin-top:3px}
@@ -38,9 +39,10 @@ main{min-width:0}
 .post-content{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:15px}
 .post-actions{display:flex;gap:8px;align-items:center;margin-top:17px;padding-top:12px;border-top:1px solid var(--line);flex-wrap:wrap}
 .action{background:transparent;border:0;color:#777;padding:8px 11px;border-radius:9px;transition:.2s;font-size:13px}
-.action:hover{background:#f2f1f8;color:var(--accent)}
+.action:hover{background:#edf5ef;color:var(--accent)}
 .action.liked{color:#e04c75}
-.page{display:none}.page.active{display:block;animation:appear .25s ease}
+.page{display:none}
+.page.active{display:block;animation:appear .25s ease}
 .empty{text-align:center;padding:40px 15px;color:var(--muted);font-size:14px}
 .info-card{background:white;border:1px solid var(--line);border-radius:17px;padding:17px;margin-bottom:14px}
 .info-card h3{margin:0 0 12px;font-size:15px}
@@ -66,14 +68,14 @@ main{min-width:0}
 .auth-card p{color:var(--muted);font-size:14px;line-height:1.5}
 .auth-card button{width:100%;margin-top:20px;padding:14px}
 .status{font-size:12px;color:var(--muted);margin-top:15px;min-height:18px}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:12px 18px;border-radius:12px;font-size:13px;z-index:10}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#222;color:white;padding:12px 18px;border-radius:12px;font-size:13px;z-index:10;max-width:90%;text-align:center}
+.reaction-source{background:#f7f8f7;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0;color:#666;font-size:13px}
 @keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:950px){.app{grid-template-columns:190px minmax(0,650px)}.right-panel{display:none}}
 @media(max-width:650px){.app{display:block;padding:12px}.sidebar{position:static;height:auto}.brand{padding:5px 8px 13px}.nav{display:flex;overflow-x:auto;padding-bottom:12px}.nav button{width:auto;white-space:nowrap;padding:10px}.sidebar-bottom{display:none}.topbar{margin-top:10px}.card{padding:15px}}
 </style>
 </head>
 <body>
-
 <div id="auth" class="auth-screen">
  <div class="auth-card">
   <img src="logo.png" alt="NFO">
@@ -88,235 +90,581 @@ main{min-width:0}
  <aside class="sidebar">
   <div class="brand"><img src="logo.png" alt="NFO"> NFO</div>
   <nav class="nav">
-   <button class="active" onclick="navigate('home',this)"><span class="nav-icon">⌂</span>Главная</button>
-   <button onclick="navigate('recommendations',this)"><span class="nav-icon">✧</span>Рекомендации</button>
-   <button onclick="navigate('subscriptions',this)"><span class="nav-icon">♧</span>Подписки</button>
-   <button onclick="navigate('profile',this)"><span class="nav-icon">◎</span>Профиль</button>
-   <button onclick="navigate('settings',this)"><span class="nav-icon">⚙</span>Настройки</button>
+   <button class="active" data-page="home" onclick="navigate('home',this)">Главная</button>
+   <button data-page="recommendations" onclick="navigate('recommendations',this)">Рекомендации</button>
+   <button data-page="subscriptions" onclick="navigate('subscriptions',this)">Подписки</button>
+   <button data-page="profile" onclick="navigate('profile',this)">Профиль</button>
+   <button data-page="settings" onclick="navigate('settings',this)">Настройки</button>
   </nav>
   <div class="sidebar-bottom">NFO Social Network</div>
  </aside>
+
  <main>
   <section id="home" class="page active">
    <div class="topbar"><h1>Главная</h1></div>
-   <div class="card composer">
-    <textarea id="postText" placeholder="Что нового?"></textarea>
-    <div class="composer-footer"><span class="muted" id="postPermission"></span><button class="primary" id="publishButton" onclick="publishPost()">Опубликовать</button></div>
+   <div id="composer" class="card composer" style="display:none">
+    <textarea id="postText" maxlength="5000" placeholder="Что нового?"></textarea>
+    <div class="composer-footer">
+     <span class="muted" id="postPermission"></span>
+     <button class="primary" id="publishButton" onclick="publishPost()">Опубликовать</button>
+    </div>
    </div>
    <div id="feed"><div class="empty">Загрузка...</div></div>
   </section>
-  <section id="recommendations" class="page"><div class="topbar"><h1>Рекомендации</h1></div><div class="card" id="recommendList"></div></section>
-  <section id="subscriptions" class="page"><div class="topbar"><h1>Подписки</h1></div><div class="card" id="subscriptionList"></div></section>
-  <section id="profile" class="page"><div class="topbar"><h1>Профиль</h1></div><div class="card profile-card" id="profileCard"></div><div id="myPosts"></div></section>
-  <section id="settings" class="page"><div class="topbar"><h1>Настройки</h1></div><div class="card"><h3>Аккаунт</h3><p class="muted" id="settingsEmail"></p><button class="action" onclick="logout()">Выйти из аккаунта</button></div></section>
+
+  <section id="recommendations" class="page">
+   <div class="topbar"><h1>Рекомендации</h1></div>
+   <div class="card" id="recommendList"></div>
+  </section>
+
+  <section id="subscriptions" class="page">
+   <div class="topbar"><h1>Подписки</h1></div>
+   <div class="card" id="subscriptionList"></div>
+  </section>
+
+  <section id="profile" class="page">
+   <div class="topbar"><h1>Профиль</h1></div>
+   <div class="card profile-card" id="profileCard"></div>
+   <div id="myPosts"></div>
+  </section>
+
+  <section id="settings" class="page">
+   <div class="topbar"><h1>Настройки</h1></div>
+   <div class="card">
+    <h3>Аккаунт</h3>
+    <p class="muted" id="settingsEmail"></p>
+    <p class="muted" id="settingsRole"></p>
+    <button class="action" onclick="logout()">Выйти из аккаунта</button>
+   </div>
+   <div class="card">
+    <h3>PLUS</h3>
+    <p class="muted">Дополнительные возможности NFO.</p>
+    <p class="muted">Активация подписок появится после настройки защищённой серверной проверки.</p>
+   </div>
+  </section>
  </main>
+
  <aside class="right-panel">
   <div class="info-card"><h3>Твой аккаунт</h3><div id="accountInfo" class="muted">Загрузка...</div></div>
   <div class="info-card"><h3>О NFO</h3><p class="muted">Место для общения, публикаций и новых знакомств.</p></div>
  </aside>
 </div>
+
 <div id="toast" class="toast" style="display:none"></div>
 
 <script>
-/* ВСТАВЬ СВОИ ДАННЫЕ SUPABASE */
 const SUPABASE_URL = "https://schllouzvttpricdaayf.supabase.co";
-const SUPABASE_KEY = "sb_publishable_W3CAKPf03zBGFshfhvhWHg_Ww3Kwa1t";
+const SUPABASE_KEY = "ВСТАВЬ_PUBLISHABLE_KEY";
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
 let currentUser = null;
-let myProfile = null;
-let myRole = "free";
-let following = new Set();
+let currentProfile = null;
+let currentRole = "free";
+let followingIds = new Set();
+let likedIds = new Set();
+let allPosts = [];
 
-function toast(message){
- const el=document.getElementById("toast");
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value=""){
+ return String(value).replace(/[&<>"']/g, char => ({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[char]));
+}
+
+function showToast(message){
+ const el=$("toast");
  el.textContent=message;
  el.style.display="block";
- setTimeout(()=>el.style.display="none",2600);
+ clearTimeout(showToast.timer);
+ showToast.timer=setTimeout(()=>el.style.display="none",2600);
 }
-function safe(value){
- return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function avatarHTML(profile){
+ const name=profile?.display_name || "Пользователь";
+ if(profile?.avatar_url){
+  return `<div class="avatar"><img src="${escapeHTML(profile.avatar_url)}" alt=""></div>`;
+ }
+ return `<div class="avatar">${escapeHTML(name.charAt(0).toUpperCase())}</div>`;
 }
-function avatar(profile){
- const url=profile?.avatar_url;
- return `<div class="avatar">${url?`<img src="${safe(url)}" alt="">`:safe((profile?.display_name||"?").slice(0,1).toUpperCase())}</div>`;
-}
-function name(profile){
- return safe(profile?.display_name||profile?.username||"Пользователь");
-}
+
 function navigate(page,button){
- document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
- document.getElementById(page).classList.add("active");
- document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
- button?.classList.add("active");
- if(page==="profile")loadProfile();
- if(page==="subscriptions")loadSubscriptions();
- if(page==="recommendations")loadRecommendations();
+ document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
+ $(page)?.classList.add("active");
+ document.querySelectorAll(".nav button").forEach(el=>el.classList.remove("active"));
+ if(button) button.classList.add("active");
+
+ if(page==="recommendations") loadRecommendations();
+ if(page==="subscriptions") loadSubscriptions();
+ if(page==="profile") loadProfilePage();
 }
+
 async function login(){
- const status=document.getElementById("authStatus");
- status.textContent="Переходим к Google...";
+ $("authStatus").textContent="Подключаем Google...";
  const {error}=await db.auth.signInWithOAuth({
   provider:"google",
   options:{redirectTo:location.origin+location.pathname}
  });
- if(error)status.textContent="Ошибка входа: "+error.message;
+ if(error) $("authStatus").textContent="Ошибка входа: "+error.message;
 }
+
 async function logout(){
  const {error}=await db.auth.signOut();
- if(error)toast(error.message);
+ if(error) return showToast("Не удалось выйти: "+error.message);
+ location.reload();
 }
 async function initialize(user){
  currentUser=user;
- document.getElementById("auth").style.display="none";
- document.getElementById("application").style.display="grid";
- document.getElementById("settingsEmail").textContent=user.email||"";
- await loadProfileData();
- await Promise.all([loadFeed(),loadRecommendations(),loadSubscriptions()]);
-}
-async function loadProfileData(){
- const {data,error}=await db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle();
- if(error){toast("Ошибка профиля: "+error.message);return;}
- myProfile=data;
- const {data:roleData}=await db.from("user_roles").select("role").eq("user_id",currentUser.id).maybeSingle();
- myRole=roleData?.role||"free";
- const label=myRole==="plus_s"?"PLUS S":myRole==="plus"?"PLUS":"Пользователь";
- document.getElementById("postPermission").textContent=myRole==="free"?"Обычный аккаунт: доступны реакции на официальные публикации.":label+": можно публиковать записи.";
- document.getElementById("accountInfo").innerHTML=avatar(myProfile)+`<div style="margin-top:8px">${name(myProfile)}</div><span class="badge">${label}</span>`;
-}
-async function loadFeed(){
- const {data:posts,error}=await db.from("posts").select("*").order("created_at",{ascending:false}).limit(50);
- if(error){document.getElementById("feed").innerHTML=`<div class="empty">Не удалось загрузить публикации: ${safe(error.message)}</div>`;return;}
- if(!posts?.length){document.getElementById("feed").innerHTML='<div class="empty">Пока нет публикаций.</div>';return;}
- const ids=[...new Set(posts.map(p=>p.user_id))];
- const {data:profiles}=await db.from("profiles").select("*").in("id",ids);
- const map=new Map((profiles||[]).map(p=>[p.id,p]));
- const {data:likes}=await db.from("likes").select("post_id,user_id").in("post_id",posts.map(p=>p.id));
- const {data:comments}=await db.from("comments").select("post_id").in("post_id",posts.map(p=>p.id));
- document.getElementById("feed").innerHTML=posts.map(p=>{
-  const profile=map.get(p.user_id);
-  const liked=(likes||[]).some(l=>l.post_id===p.id&&l.user_id===currentUser.id);
-  const count=(comments||[]).filter(c=>c.post_id===p.id).length;
-  return `<article class="card">
-   <div class="post-head">${avatar(profile)}<div><div class="post-author">${name(profile)} ${p.kind==="official"?'<span class="badge">Официальный пост</span>':""}</div><div class="post-handle">@${safe(profile?.username||"user")}</div></div><span class="post-time">${new Date(p.created_at).toLocaleDateString("ru-RU")}</span></div>
-   <div class="post-content">${safe(p.content)}</div>
-   <div class="post-actions">
-    <button class="action ${liked?"liked":""}" onclick="toggleLike('${p.id}')">♥ ${ (likes||[]).filter(l=>l.post_id===p.id).length}</button>
-    <button class="action" onclick="toggleComments('${p.id}')">Комментарии (${count})</button>
-    ${p.user_id!==currentUser.id&&p.kind==="official"?`<button class="action" onclick="reaction('${p.id}')">↪ Ответить постом</button>`:""}
-    <button class="action" onclick="sharePost('${p.id}')">Поделиться</button>
-   </div>
-   <div class="comments" id="comments-${p.id}"><div id="comment-list-${p.id}"></div><div class="comment-form"><input id="comment-input-${p.id}" placeholder="Написать комментарий..."><button class="primary" onclick="sendComment('${p.id}')">Отправить</button></div></div>
-  </article>`;
- }).join("");
-}
-async function publishPost(){
- if(myRole==="free"){toast("Обычные аккаунты могут публиковать реакции на официальные посты.");return;}
- const input=document.getElementById("postText");
- const content=input.value.trim();
- if(!content)return;
- const {error}=await db.from("posts").insert({user_id:currentUser.id,content,kind:"official"});
- if(error){toast("Не удалось опубликовать: "+error.message);return;}
- input.value="";
- toast("Публикация создана");
+ $("auth").style.display="none";
+ $("application").style.display="grid";
+
+ await loadMyData();
+ await loadFollowing();
+ await loadLikes();
  await loadFeed();
-}
-async function reaction(postId){
- const content=prompt("Напиши свою реакцию на эту публикацию:");
- if(!content?.trim())return;
- const {error}=await db.from("posts").insert({user_id:currentUser.id,content:content.trim(),kind:"reaction",parent_post_id:postId});
- if(error){toast("Ошибка: "+error.message);return;}
- toast("Реакция опубликована");
- loadFeed();
-}
-async function toggleLike(postId){
- const {data}=await db.from("likes").select("post_id").eq("post_id",postId).eq("user_id",currentUser.id).maybeSingle();
- let result;
- if(data)result=await db.from("likes").delete().eq("post_id",postId).eq("user_id",currentUser.id);
- else result=await db.from("likes").insert({post_id:postId,user_id:currentUser.id});
- if(result.error){toast(result.error.message);return;}
- loadFeed();
-}
-async function toggleComments(postId){
- const el=document.getElementById("comments-"+postId);
- el.classList.toggle("open");
- if(el.classList.contains("open"))await loadComments(postId);
-}
-async function loadComments(postId){
- const {data,error}=await db.from("comments").select("*").eq("post_id",postId).order("created_at");
- const target=document.getElementById("comment-list-"+postId);
- if(error){target.textContent="Не удалось загрузить комментарии.";return;}
- const ids=[...new Set((data||[]).map(c=>c.user_id))];
- let profiles=[];
- if(ids.length){const result=await db.from("profiles").select("*").in("id",ids);profiles=result.data||[];}
- const map=new Map(profiles.map(p=>[p.id,p]));
- target.innerHTML=(data||[]).map(c=>`<div class="comment"><b>${name(map.get(c.user_id))}</b><div>${safe(c.content)}</div><small>${new Date(c.created_at).toLocaleString("ru-RU")}</small></div>`).join("")||'<p class="muted">Комментариев пока нет.</p>';
-}
-async function sendComment(postId){
- const input=document.getElementById("comment-input-"+postId);
- const content=input.value.trim();
- if(!content)return;
- const {error}=await db.from("comments").insert({post_id:postId,user_id:currentUser.id,content});
- if(error){toast("Ошибка комментария: "+error.message);return;}
- input.value="";
- await loadComments(postId);
-}
-async function sharePost(postId){
- const url=location.origin+location.pathname+"#post-"+postId;
- try{await navigator.clipboard.writeText(url);toast("Ссылка скопирована");}
- catch(e){prompt("Скопируй ссылку:",url);}
-}
-async function loadRecommendations(){
- const {data,error}=await db.from("profiles").select("*").neq("id",currentUser.id).limit(30);
- const target=document.getElementById("recommendList");
- if(error){target.textContent="Не удалось загрузить пользователей.";return;}
- target.innerHTML=(data||[]).map(p=>personHTML(p,false)).join("")||'<div class="empty">Пока нет пользователей.</div>';
-}
-async function loadSubscriptions(){
- const {data,error}=await db.from("follows").select("following_id").eq("follower_id",currentUser.id);
- const target=document.getElementById("subscriptionList");
- if(error){target.textContent="Не удалось загрузить подписки.";return;}
- const ids=(data||[]).map(x=>x.following_id);
- if(!ids.length){target.innerHTML='<div class="empty">Ты пока ни на кого не подписан.</div>';return;}
- const {data:people}=await db.from("profiles").select("*").in("id",ids);
- target.innerHTML=(people||[]).map(p=>personHTML(p,true)).join("");
-}
-function personHTML(p,isFollowing){
- return `<div class="person">${avatar(p)}<div class="person-info">${name(p)}<small>@${safe(p.username||"user")}</small></div><button class="action" onclick="toggleFollow('${p.id}')">${isFollowing?"Отписаться":"Подписаться"}</button></div>`;
-}
-async function toggleFollow(userId){
- const {data}=await db.from("follows").select("following_id").eq("follower_id",currentUser.id).eq("following_id",userId).maybeSingle();
- let result;
- if(data)result=await db.from("follows").delete().eq("follower_id",currentUser.id).eq("following_id",userId);
- else result=await db.from("follows").insert({follower_id:currentUser.id,following_id:userId});
- if(result.error){toast(result.error.message);return;}
- await Promise.all([loadRecommendations(),loadSubscriptions()]);
-}
-async function loadProfile(){
- const p=myProfile||{};
- document.getElementById("profileCard").innerHTML=`${avatar(p)}<h2>${name(p)}</h2><p class="muted">@${safe(p.username||"user")}</p><p class="muted">${safe(p.description||"")}</p><span class="badge">${myRole==="plus_s"?"PLUS S":myRole==="plus"?"PLUS":"Пользователь"}</span>`;
- const {data,error}=await db.from("posts").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
- const target=document.getElementById("myPosts");
- if(error){target.textContent="Ошибка загрузки публикаций.";return;}
- target.innerHTML=(data||[]).map(p=>`<div class="card"><div class="post-content">${safe(p.content)}</div></div>`).join("")||'<div class="empty">У тебя пока нет публикаций.</div>';
+ await loadAccountInfo();
 }
 
-db.auth.onAuthStateChange(async(event,session)=>{
- if(session?.user){
-  if(!currentUser||currentUser.id!==session.user.id)await initialize(session.user);
- }else{
-  currentUser=null;myProfile=null;
-  document.getElementById("auth").style.display="grid";
-  document.getElementById("application").style.display="none";
+async function loadMyData(){
+ const [profileResult,roleResult]=await Promise.all([
+  db.from("profiles").select("*").eq("id",currentUser.id).maybeSingle(),
+  db.from("user_roles").select("role").eq("user_id",currentUser.id).maybeSingle()
+ ]);
+
+ if(profileResult.error) console.error(profileResult.error);
+ currentProfile=profileResult.data || {
+  id:currentUser.id,
+  display_name:currentUser.user_metadata?.full_name || "Пользователь",
+  username:"user"
+ };
+
+ currentRole=roleResult.data?.role || "free";
+
+ const canPublish=currentRole==="plus" || currentRole==="plus_s";
+ $("composer").style.display=canPublish?"block":"none";
+ $("postPermission").textContent=canPublish?"Публикация от имени PLUS":"";
+ $("settingsEmail").textContent=currentUser.email || "";
+ $("settingsRole").textContent="Статус аккаунта: "+currentRole.toUpperCase();
+}
+
+async function loadFollowing(){
+ const {data,error}=await db.from("follows")
+  .select("followed_id")
+  .eq("follower_id",currentUser.id);
+
+ if(error){console.error(error);return}
+ followingIds=new Set((data||[]).map(row=>row.followed_id));
+}
+
+async function loadLikes(){
+ const {data,error}=await db.from("likes")
+  .select("post_id")
+  .eq("user_id",currentUser.id);
+
+ if(error){console.error(error);return}
+ likedIds=new Set((data||[]).map(row=>row.post_id));
+}
+
+async function getProfiles(ids){
+ const unique=[...new Set(ids.filter(Boolean))];
+ if(!unique.length) return {};
+
+ const {data,error}=await db.from("profiles")
+  .select("id,display_name,username,avatar_url,description")
+  .in("id",unique);
+
+ if(error){console.error(error);return {}}
+ return Object.fromEntries((data||[]).map(p=>[p.id,p]));
+}
+
+async function getRoles(ids){
+ const unique=[...new Set(ids.filter(Boolean))];
+ if(!unique.length) return {};
+
+ const {data,error}=await db.from("user_roles")
+  .select("user_id,role")
+  .in("user_id",unique);
+
+ if(error){console.error(error);return {}}
+ return Object.fromEntries((data||[]).map(r=>[r.user_id,r.role]));
+}
+
+function formatDate(value){
+ const date=new Date(value);
+ return date.toLocaleString("ru-RU",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"});
+}
+
+async function loadFeed(){
+ $("feed").innerHTML='<div class="empty">Загрузка...</div>';
+
+ const {data,error}=await db.from("posts")
+  .select("*")
+  .order("created_at",{ascending:false})
+  .limit(60);
+
+ if(error){
+  $("feed").innerHTML='<div class="empty">Не удалось загрузить публикации.</div>';
+  console.error(error);
+  return;
  }
+
+ allPosts=data||[];
+ if(!allPosts.length){
+  $("feed").innerHTML='<div class="empty">Пока нет публикаций</div>';
+  return;
+ }
+
+ const authors=await getProfiles(allPosts.map(p=>p.author_id));
+ const roles=await getRoles(allPosts.map(p=>p.author_id));
+ const parentIds=allPosts.map(p=>p.parent_post_id).filter(Boolean);
+ let parents={};
+
+ if(parentIds.length){
+  const {data:parentData}=await db.from("posts").select("*").in("id",parentIds);
+  if(parentData?.length){
+   const parentAuthors=await getProfiles(parentData.map(p=>p.author_id));
+   parents=Object.fromEntries(parentData.map(p=>[p.id,{
+    ...p,author:parentAuthors[p.author_id]
+   }]));
+  }
+ }
+
+ $("feed").innerHTML=allPosts.map(post=>renderPost(
+  post,authors[post.author_id],roles[post.author_id],parents[post.parent_post_id]
+ )).join("");
+}
+
+function renderPost(post,author,role,parent){
+ const name=author?.display_name || "Пользователь";
+ const username=author?.username || "user";
+ const isLiked=likedIds.has(post.id);
+ const isOfficial=post.kind==="official";
+ const roleLabel=role==="plus_s"?"PLUS S":role==="plus"?"PLUS":"";
+ const parentHTML=post.kind==="reaction" && parent
+  ? `<div class="reaction-source">Ответ на публикацию <b>${escapeHTML(parent.author?.display_name||"Пользователь")}</b><br>${escapeHTML((parent.content||"").slice(0,220))}</div>`
+  : "";
+
+ const reactionButton=isOfficial && (currentRole==="free"||currentRole==="plus"||currentRole==="plus_s")
+  ? `<button class="action" onclick="createReaction('${post.id}')">Ответить публикацией</button>`
+  : "";
+
+ return `
+ <article class="card" id="post-${post.id}">
+  <div class="post-head">
+   ${avatarHTML(author)}
+   <div>
+    <div class="post-author">${escapeHTML(name)} ${roleLabel?`<span class="badge">${roleLabel}</span>`:""}</div>
+    <div class="post-handle">@${escapeHTML(username)}</div>
+   </div>
+   <div class="post-time">${formatDate(post.created_at)}</div>
+  </div>
+  ${parentHTML}
+  <div class="post-content">${escapeHTML(post.content||"")}</div>
+  <div class="post-actions">
+   <button class="action ${isLiked?"liked":""}" onclick="toggleLike('${post.id}',this)">♥ Нравится <span id="likes-${post.id}"></span></button>
+   <button class="action" onclick="toggleComments('${post.id}')">Комментарии</button>
+   ${reactionButton}
+   <button class="action" onclick="sharePost('${post.id}')">Поделиться</button>
+  </div>
+  <div class="comments" id="comments-${post.id}">
+   <div id="commentList-${post.id}"></div>
+   <div class="comment-form">
+    <input id="commentInput-${post.id}" maxlength="2000" placeholder="Написать комментарий...">
+    <button class="primary" onclick="sendComment('${post.id}')">Отправить</button>
+   </div>
+  </div>
+ </article>`;
+}
+async function publishPost(){
+  if(!currentUser) return;
+  const input=document.getElementById("postText");
+  const content=input?.value.trim();
+  if(!content) return alert("Напиши текст публикации");
+  const {data:roleData}=await supabase
+    .from("user_roles")
+    .select("role")
+    .eq("user_id",currentUser.id)
+    .maybeSingle();
+  if(!["plus","plus_s"].includes(roleData?.role))
+    return alert("Публиковать записи могут только пользователи PLUS");
+  const {error}=await supabase.from("posts").insert({
+    author_id:currentUser.id,
+    kind:"official",
+    content
+  });
+  if(error) return alert("Не удалось опубликовать: "+error.message);
+  input.value="";
+  await loadFeed();
+}
+
+async function createReaction(parentId){
+  if(!currentUser) return;
+  const content=prompt("Напиши свою реакцию на публикацию:");
+  if(content===null || !content.trim()) return;
+  const {error}=await supabase.from("posts").insert({
+    author_id:currentUser.id,
+    kind:"reaction",
+    parent_post_id:parentId,
+    content:content.trim()
+  });
+  if(error) return alert("Не удалось отправить реакцию: "+error.message);
+  await loadFeed();
+}
+
+async function toggleLike(postId,button){
+  if(!currentUser) return;
+  const liked=likedIds.has(postId);
+  if(liked){
+    const {error}=await supabase.from("likes")
+      .delete()
+      .eq("post_id",postId)
+      .eq("user_id",currentUser.id);
+    if(error) return alert(error.message);
+    likedIds.delete(postId);
+    button.classList.remove("liked");
+  }else{
+    const {error}=await supabase.from("likes").insert({
+      post_id:postId,
+      user_id:currentUser.id
+    });
+    if(error) return alert(error.message);
+    likedIds.add(postId);
+    button.classList.add("liked");
+  }
+  const {count}=await supabase.from("likes")
+    .select("*",{count:"exact",head:true})
+    .eq("post_id",postId);
+  const counter=document.getElementById("likes-"+postId);
+  if(counter) counter.textContent=count||0;
+}
+
+async function toggleComments(postId){
+  const area=document.getElementById("comments-"+postId);
+  if(!area) return;
+  const opened=area.classList.toggle("open");
+  if(opened) await loadComments(postId);
+}
+
+async function loadComments(postId){
+  const area=document.getElementById("comments-"+postId);
+  if(!area) return;
+  area.innerHTML='<div class="muted">Загрузка комментариев...</div>';
+  const {data,error}=await supabase.from("comments")
+    .select("*")
+    .eq("post_id",postId)
+    .order("created_at",{ascending:true});
+  if(error){
+    area.innerHTML='<div class="muted">Не удалось загрузить комментарии</div>';
+    return;
+  }
+  if(!data?.length){
+    area.innerHTML='<div class="muted">Комментариев пока нет</div>';
+    return;
+  }
+  const ids=[...new Set(data.map(c=>c.author_id))];
+  const profiles=await getProfiles(ids);
+  area.innerHTML=data.map(c=>{
+    const p=profiles[c.author_id]||{};
+    return `<div class="comment">
+      <img class="avatar" src="${escapeHTML(p.avatar_url||"")}" onerror="this.style.display='none'">
+      <div class="comment-body">
+        <b>${escapeHTML(p.display_name||"Пользователь")}</b>
+        <div>${escapeHTML(c.content)}</div>
+        <small>${formatDate(c.created_at)}</small>
+      </div>
+    </div>`;
+  }).join("");
+}
+
+async function sendComment(postId){
+  if(!currentUser) return;
+  const input=document.getElementById("comment-input-"+postId);
+  const content=input?.value.trim();
+  if(!content) return;
+  const {error}=await supabase.from("comments").insert({
+    post_id:postId,
+    author_id:currentUser.id,
+    content
+  });
+  if(error) return alert("Не удалось отправить комментарий: "+error.message);
+  input.value="";
+  await loadComments(postId);
+}
+
+async function sharePost(postId){
+  const url=location.origin+location.pathname+"#"+postId;
+  try{
+    if(navigator.share){
+      await navigator.share({title:"Публикация NFO",url});
+    }else if(navigator.clipboard){
+      await navigator.clipboard.writeText(url);
+      alert("Ссылка скопирована");
+    }else{
+      prompt("Скопируй ссылку:",url);
+    }
+  }catch(e){}
+}
+
+async function followUser(userId){
+  if(!currentUser || userId===currentUser.id) return;
+  const following=myFollowing.has(userId);
+  if(following){
+    const {error}=await supabase.from("follows")
+      .delete()
+      .eq("follower_id",currentUser.id)
+      .eq("followed_id",userId);
+    if(error) return alert(error.message);
+    myFollowing.delete(userId);
+  }else{
+    const {error}=await supabase.from("follows").insert({
+      follower_id:currentUser.id,
+      followed_id:userId
+    });
+    if(error) return alert(error.message);
+    myFollowing.add(userId);
+  }
+  await loadFollowing();
+  await loadRecommendations();
+  await loadSubscriptions();
+}
+
+function personHTML(profile){
+  const following=myFollowing.has(profile.id);
+  return `<div class="person">
+    <img class="avatar" src="${escapeHTML(profile.avatar_url||"")}" onerror="this.style.display='none'">
+    <div class="person-info">
+      <b>${escapeHTML(profile.display_name||"Пользователь")}</b>
+      <small>@${escapeHTML(profile.username||"user")}</small>
+    </div>
+    <button class="follow-btn" onclick="followUser('${profile.id}')">
+      ${following?"Отписаться":"Подписаться"}
+    </button>
+  </div>`;
+}
+
+async function loadRecommendations(){
+  const container=document.getElementById("recommendations");
+  if(!container) return;
+  const {data,error}=await supabase.from("profiles")
+    .select("*")
+    .neq("id",currentUser.id)
+    .limit(50);
+  if(error) return;
+  const people=(data||[]).filter(p=>!myFollowing.has(p.id));
+  container.innerHTML=people.length
+    ?people.map(personHTML).join("")
+    :'<div class="muted">Пока нет рекомендаций</div>';
+}
+async function loadSubscriptions(){
+  const container=document.getElementById("subscriptions");
+  if(!container) return;
+  await loadFollowing();
+  const ids=[...myFollowing];
+  if(!ids.length){
+    container.innerHTML='<div class="muted">У вас пока нет подписок</div>';
+    return;
+  }
+  const profiles=await getProfiles(ids);
+  container.innerHTML=ids
+    .filter(id=>profiles[id])
+    .map(id=>personHTML(profiles[id]))
+    .join("");
+}
+
+async function loadProfilePage(){
+  const container=document.getElementById("profilePosts");
+  if(!container) return;
+  const {data:profile}=await supabase.from("profiles")
+    .select("*")
+    .eq("id",currentUser.id)
+    .maybeSingle();
+  if(profile){
+    const name=document.getElementById("profileName");
+    const username=document.getElementById("profileUsername");
+    const description=document.getElementById("profileDescription");
+    if(name) name.textContent=profile.display_name;
+    if(username) username.textContent="@"+profile.username;
+    if(description) description.textContent=profile.description||"";
+  }
+  const {data,error}=await supabase.from("posts")
+    .select("*")
+    .eq("author_id",currentUser.id)
+    .order("created_at",{ascending:false})
+    .limit(30);
+  if(error) return;
+  if(!data?.length){
+    container.innerHTML='<div class="muted">Пока нет публикаций</div>';
+    return;
+  }
+  const ids=[...new Set(data.map(p=>p.author_id))];
+  const profiles=await getProfiles(ids);
+  const roles=await getRoles(ids);
+  container.innerHTML=data.map(p=>
+    renderPost(p,profiles,roles)
+  ).join("");
+}
+
+async function loadAccountInfo(){
+  const {data}=await supabase.from("user_roles")
+    .select("role")
+    .eq("user_id",currentUser.id)
+    .maybeSingle();
+  const role=data?.role||"free";
+  const label=document.getElementById("accountRole");
+  if(label){
+    label.textContent={
+      free:"FREE",
+      plus:"PLUS",
+      plus_s:"PLUS S"
+    }[role]||"FREE";
+  }
+}
+
+async function showSection(section){
+  document.querySelectorAll(".section").forEach(el=>{
+    el.classList.remove("active");
+  });
+  const target=document.getElementById(section);
+  if(target) target.classList.add("active");
+
+  document.querySelectorAll(".nav-item").forEach(el=>{
+    el.classList.toggle(
+      "active",
+      el.dataset.section===section
+    );
+  });
+
+  if(section==="recommendations") await loadRecommendations();
+  if(section==="subscriptions") await loadSubscriptions();
+  if(section==="profile") await loadProfilePage();
+  if(section==="settings") await loadAccountInfo();
+}
+
+document.querySelectorAll(".nav-item").forEach(button=>{
+  button.addEventListener("click",()=>{
+    showSection(button.dataset.section);
+  });
 });
+
+supabase.auth.onAuthStateChange(async(event,session)=>{
+  if(session?.user){
+    currentUser=session.user;
+    await initialize();
+  }else{
+    currentUser=null;
+    document.getElementById("auth")?.classList.remove("hidden");
+    document.getElementById("app")?.classList.add("hidden");
+  }
+});
+
 (async()=>{
- const {data,error}=await db.auth.getSession();
- if(error){document.getElementById("authStatus").textContent=error.message;return;}
- if(data.session)await initialize(data.session.user);
+  const {data:{session}}=await supabase.auth.getSession();
+  if(session?.user){
+    currentUser=session.user;
+    await initialize();
+  }
 })();
 </script>
 </body>
 </html>
-
-
