@@ -201,7 +201,7 @@ function navigate(page,button){
 }
 
 async function login(){
-  const {error}=await supabase.auth.signInWithOAuth({
+  const {error}=await db.auth.signInWithOAuth({
     provider:"google",
     options:{
       redirectTo:window.location.origin+window.location.pathname
@@ -213,7 +213,6 @@ async function login(){
     alert("Ошибка входа: "+error.message);
   }
 }
-
 async function logout(){
  const {error}=await db.auth.signOut();
  if(error) return showToast("Не удалось выйти: "+error.message);
