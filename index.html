@@ -647,11 +647,11 @@ document.querySelectorAll(".nav-item").forEach(button=>{
   });
 });
 
-supabase.auth.onAuthStateChange(async(event,session)=>{
+supabase.auth.onAuthStateChange((event,session)=>{
   if(session?.user){
     currentUser=session.user;
-    await initialize();
-  }else{
+    setTimeout(()=>initialize(),0);
+  }else if(event==="SIGNED_OUT"){
     currentUser=null;
     document.getElementById("auth")?.classList.remove("hidden");
     document.getElementById("app")?.classList.add("hidden");
@@ -659,10 +659,18 @@ supabase.auth.onAuthStateChange(async(event,session)=>{
 });
 
 (async()=>{
-  const {data:{session}}=await supabase.auth.getSession();
-  if(session?.user){
-    currentUser=session.user;
+  const {data,error}=await supabase.auth.getSession();
+
+  if(error){
+    console.error("Ошибка проверки сессии:",error);
+  }
+
+  if(data?.session?.user){
+    currentUser=data.session.user;
     await initialize();
+  }else{
+    document.getElementById("auth")?.classList.remove("hidden");
+    document.getElementById("app")?.classList.add("hidden");
   }
 })();
 </script>
