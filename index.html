@@ -657,7 +657,7 @@ document.querySelectorAll(".nav-item").forEach(button=>{
   });
 });
 
-supabase.auth.onAuthStateChange((event,session)=>{
+db.auth.onAuthStateChange((event,session)=>{
   if(session?.user){
     currentUser=session.user;
     setTimeout(()=>initialize(),0);
@@ -669,7 +669,7 @@ supabase.auth.onAuthStateChange((event,session)=>{
 });
 
 (async()=>{
-  const {data,error}=await supabase.auth.getSession();
+  const {data,error}=await db.auth.getSession();
 
   if(error){
     console.error("Ошибка проверки сессии:",error);
