@@ -201,15 +201,21 @@ function navigate(page,button){
 }
 
 async function login(){
-  const {error}=await db.auth.signInWithOAuth({
-    provider:"google",
-    options:{
-      redirectTo:window.location.origin+window.location.pathname
-    }
-  });
+  try{
+    console.log("NFO: login запущен");
 
-  if(error){
-    console.error("Google login error:",error);
+    const {data,error}=await db.auth.signInWithOAuth({
+      provider:"google",
+      options:{
+        redirectTo:window.location.origin+window.location.pathname
+      }
+    });
+
+    console.log("NFO OAuth:",data,error);
+
+    if(error) throw error;
+  }catch(error){
+    console.error("NFO LOGIN ERROR:",error);
     alert("Ошибка входа: "+error.message);
   }
 }
