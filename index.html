@@ -2,907 +2,439 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NFO — Социальная сеть</title>
-
-<!-- Google Identity Services -->
-<script src="https://accounts.google.com/gsi/client" async defer></script>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFO</title>
 <style>
 :root {
-  --bg: #f5f5f7;
-  --surface: #ffffff;
-  --text: #171717;
-  --muted: #85858b;
-  --line: #e9e9ed;
-  --accent: #171717;
-  --hover: #f0f0f2;
-  --radius: 18px;
+  --bg:#f5f5f7;
+  --surface:#fff;
+  --text:#171717;
+  --muted:#85858b;
+  --line:#e9e9ed;
+  --radius:18px;
 }
-
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
 }
-
-button, input, textarea { font: inherit; }
-button { cursor: pointer; }
-
-.app {
-  max-width: 1440px;
-  min-height: 100vh;
-  margin: auto;
-  display: grid;
-  grid-template-columns: 245px minmax(0, 680px) 260px;
-  gap: 28px;
-  padding: 28px;
+button,input{font:inherit}
+button{cursor:pointer}
+.app{
+  max-width:1440px;min-height:100vh;margin:auto;
+  display:grid;grid-template-columns:245px minmax(0,680px) 260px;
+  gap:28px;padding:28px
 }
-
-/* SIDEBAR */
-
-.sidebar {
-  position: sticky;
-  top: 28px;
-  height: calc(100vh - 56px);
-  display: flex;
-  flex-direction: column;
+.sidebar{position:sticky;top:28px;height:calc(100vh - 56px);display:flex;flex-direction:column}
+.brand{display:flex;align-items:center;gap:12px;padding:8px 12px 30px;font-size:23px;font-weight:750}
+.brand img{width:48px;height:48px;object-fit:contain}
+.nav{display:flex;flex-direction:column;gap:7px}
+.nav-item{
+  width:100%;display:flex;align-items:center;gap:13px;
+  padding:13px 14px;border:0;border-radius:13px;
+  background:transparent;color:#77777e;text-align:left;
+  font-size:14px;transition:background .3s,color .3s
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 8px 12px 30px;
-  font-size: 23px;
-  font-weight: 750;
-  letter-spacing: -1px;
+.nav-item:hover{background:#eeeef1;color:#171717}
+.nav-item.active{background:white;color:#171717;font-weight:650;box-shadow:0 3px 15px #00000008}
+.nav-item img{width:25px;height:25px;object-fit:contain}
+.nav-icon{width:25px;text-align:center;font-size:21px}
+.sidebar-bottom{margin-top:auto}
+.account-mini{display:flex;align-items:center;gap:10px;padding:13px;border-top:1px solid var(--line)}
+.avatar{
+  width:42px;height:42px;flex-shrink:0;border-radius:50%;
+  object-fit:cover;background:#e8e8ec;display:grid;place-items:center;font-weight:700
 }
-
-.brand img {
-  width: 38px;
-  height: 38px;
-  object-fit: contain;
+.account-name{font-size:13px;font-weight:650}
+.account-handle{color:var(--muted);font-size:12px}
+main{min-width:0}
+.page{display:none;animation:pageIn .3s ease both}
+.page.active{display:block}
+@keyframes pageIn{
+  from{opacity:0;transform:translateY(8px);filter:blur(3px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
 }
-
-.nav {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
+.page-heading{font-size:26px;letter-spacing:-.8px;margin:8px 0 23px}
+.card{
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);margin-bottom:15px;overflow:hidden
 }
-
-.nav-item {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 13px 14px;
-  border: 0;
-  border-radius: 13px;
-  background: transparent;
-  color: #77777e;
-  text-align: left;
-  font-size: 14px;
-  transition: background .3s, color .3s, transform .3s;
+.post{padding:19px}
+.post-top{display:flex;align-items:center;gap:11px}
+.post-author{min-width:0}
+.post-author strong{font-size:14px}
+.post-author small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.post-text{font-size:14px;line-height:1.65;margin:17px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.post-image{
+  display:block;width:100%;max-height:600px;min-height:180px;
+  object-fit:contain;background:#f3f3f5;border-radius:13px;margin:12px 0
 }
-
-.nav-item:hover {
-  background: var(--hover);
-  color: var(--text);
+.post-actions{display:flex;align-items:center;gap:18px;padding-top:13px;border-top:1px solid var(--line)}
+.action{display:flex;align-items:center;gap:6px;border:0;background:none;color:#85858b;padding:5px 0;font-size:13px}
+.action:hover{color:#171717}
+.action.liked{color:#e34f65}
+.comments{display:none;margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
+.comments.open{display:block}
+.comment{display:flex;gap:9px;margin-bottom:13px;font-size:13px}
+.comment-content{background:#f5f5f7;border-radius:12px;padding:9px 12px;min-width:0}
+.comment-content strong{display:block;margin-bottom:4px}
+.comment-form{display:flex;gap:8px;margin-top:12px}
+.comment-form input{flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:11px 13px;outline:none}
+.small-button{border:0;border-radius:11px;background:#171717;color:white;padding:0 15px;font-size:13px}
+.person{display:flex;align-items:center;gap:12px;padding:15px}
+.person-info{min-width:0;flex:1}
+.person-info strong{display:block;font-size:14px;margin-bottom:4px}
+.person-info small{color:var(--muted);font-size:12px}
+.follow-button{border:0;border-radius:10px;padding:9px 13px;background:#171717;color:white;font-size:12px}
+.follow-button.following{background:#f0f0f2;color:#333}
+.profile-card{padding:25px;text-align:center}
+.profile-avatar{width:110px;height:110px;border-radius:50%;object-fit:cover;background:#e8e8ec;margin:0 auto 13px}
+.profile-card h2{font-size:21px;margin:8px 0 5px}
+.profile-card p{color:var(--muted);font-size:13px;line-height:1.6}
+.profile-handle{color:var(--muted);font-size:13px}
+.rightbar{position:sticky;top:28px;height:max-content}
+.side-card{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:17px;margin-bottom:15px}
+.side-card h3{font-size:14px;margin:0 0 13px}
+.side-card p{color:var(--muted);font-size:12px;line-height:1.6;margin:0}
+.google-button{width:100%;border:1px solid var(--line);background:white;border-radius:12px;padding:12px;font-weight:600;font-size:13px}
+.empty{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:35px 20px;text-align:center;color:var(--muted);font-size:14px}
+.hidden{display:none!important}
+.toast{
+  position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);
+  opacity:0;pointer-events:none;background:#171717;color:white;
+  border-radius:12px;padding:12px 18px;font-size:13px;transition:.3s;z-index:20
 }
-
-.nav-item.active {
-  background: white;
-  color: var(--text);
-  font-weight: 650;
-  box-shadow: 0 3px 15px #00000008;
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:1050px){
+  .app{grid-template-columns:210px minmax(0,1fr)}
+  .rightbar{display:none}
 }
-
-.nav-item img {
-  width: 21px;
-  height: 21px;
-  object-fit: contain;
-}
-
-.nav-icon {
-  width: 21px;
-  text-align: center;
-  font-size: 19px;
-}
-
-.sidebar-bottom {
-  margin-top: auto;
-}
-
-.account-mini {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 13px;
-  border-top: 1px solid var(--line);
-}
-
-.avatar {
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
-  border-radius: 50%;
-  object-fit: cover;
-  background: #e8e8ec;
-  display: grid;
-  place-items: center;
-  font-weight: 700;
-}
-
-.account-info { min-width: 0; }
-.account-name { font-size: 13px; font-weight: 650; }
-.account-handle { color: var(--muted); font-size: 12px; }
-
-/* MAIN */
-
-main { min-width: 0; }
-
-.page {
-  display: none;
-  animation: pageIn .3s ease both;
-}
-
-.page.active { display: block; }
-
-@keyframes pageIn {
-  from { opacity: 0; transform: translateY(8px); filter: blur(3px); }
-  to { opacity: 1; transform: translateY(0); filter: blur(0); }
-}
-
-.page-heading {
-  font-size: 25px;
-  letter-spacing: -.8px;
-  margin: 8px 0 23px;
-}
-
-.card {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  margin-bottom: 15px;
-  overflow: hidden;
-}
-
-.post { padding: 19px; }
-
-.post-top {
-  display: flex;
-  align-items: center;
-  gap: 11px;
-}
-
-.post-author { min-width: 0; }
-.post-author strong { font-size: 14px; }
-.post-author small {
-  display: block;
-  color: var(--muted);
-  font-size: 12px;
-  margin-top: 3px;
-}
-
-.post-text {
-  font-size: 14px;
-  line-height: 1.65;
-  margin: 17px 0;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-
-.post-image {
-  display: block;
-  width: 100%;
-  max-height: 460px;
-  object-fit: cover;
-  border-radius: 13px;
-  margin: 12px 0;
-}
-
-.post-actions {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  padding-top: 13px;
-  border-top: 1px solid var(--line);
-}
-
-.action {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  border: 0;
-  background: none;
-  color: #85858b;
-  padding: 5px 0;
-  font-size: 13px;
-  transition: color .2s, transform .2s;
-}
-
-.action:hover { color: #171717; }
-.action.liked { color: #e34f65; }
-.action:active { transform: scale(.92); }
-
-.comments {
-  display: none;
-  margin-top: 15px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-}
-
-.comments.open { display: block; }
-
-.comment {
-  display: flex;
-  gap: 9px;
-  margin-bottom: 13px;
-  font-size: 13px;
-}
-
-.comment-content {
-  background: #f5f5f7;
-  border-radius: 12px;
-  padding: 9px 12px;
-  min-width: 0;
-}
-
-.comment-content strong {
-  display: block;
-  margin-bottom: 4px;
-}
-
-.comment-form {
-  display: flex;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.comment-form input {
-  flex: 1;
-  min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 11px 13px;
-  outline: none;
-}
-
-.comment-form input:focus { border-color: #aaa; }
-
-.small-button {
-  border: 0;
-  border-radius: 11px;
-  background: #171717;
-  color: white;
-  padding: 0 15px;
-  font-size: 13px;
-}
-
-/* PEOPLE */
-
-.person {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 15px;
-}
-
-.person-info { min-width: 0; flex: 1; }
-.person-info strong {
-  display: block;
-  font-size: 14px;
-  margin-bottom: 4px;
-}
-.person-info small {
-  color: var(--muted);
-  font-size: 12px;
-}
-
-.follow-button {
-  border: 0;
-  border-radius: 10px;
-  padding: 9px 13px;
-  background: #171717;
-  color: white;
-  font-size: 12px;
-  transition: .2s;
-}
-
-.follow-button.following {
-  background: #f0f0f2;
-  color: #333;
-}
-
-/* PROFILE */
-
-.profile-card {
-  padding: 25px;
-  text-align: center;
-}
-
-.profile-avatar {
-  width: 88px;
-  height: 88px;
-  border-radius: 50%;
-  object-fit: cover;
-  background: #e8e8ec;
-  margin: 0 auto 13px;
-}
-
-.profile-card h2 {
-  font-size: 21px;
-  margin: 8px 0 5px;
-}
-
-.profile-card p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.6;
-}
-
-.profile-handle { color: var(--muted); font-size: 13px; }
-
-/* RIGHT COLUMN */
-
-.rightbar {
-  position: sticky;
-  top: 28px;
-  height: max-content;
-}
-
-.side-card {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 17px;
-  margin-bottom: 15px;
-}
-
-.side-card h3 {
-  font-size: 14px;
-  margin: 0 0 13px;
-}
-
-.side-card p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.6;
-  margin: 0;
-}
-
-.google-button {
-  width: 100%;
-  border: 1px solid var(--line);
-  background: white;
-  border-radius: 12px;
-  padding: 12px;
-  font-weight: 600;
-  font-size: 13px;
-  transition: .2s;
-}
-
-.google-button:hover { background: #f5f5f7; }
-
-.empty {
-  background: white;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 35px 20px;
-  text-align: center;
-  color: var(--muted);
-  font-size: 14px;
-}
-
-.hidden { display: none !important; }
-
-.toast {
-  position: fixed;
-  bottom: 25px;
-  left: 50%;
-  transform: translate(-50%, 20px);
-  opacity: 0;
-  pointer-events: none;
-  background: #171717;
-  color: white;
-  border-radius: 12px;
-  padding: 12px 18px;
-  font-size: 13px;
-  transition: .3s;
-  z-index: 20;
-}
-
-.toast.show {
-  opacity: 1;
-  transform: translate(-50%, 0);
-}
-
-/* MOBILE */
-
-@media (max-width: 1050px) {
-  .app {
-    grid-template-columns: 210px minmax(0, 1fr);
+@media(max-width:680px){
+  .app{display:block;padding:12px;padding-bottom:90px}
+  .sidebar{
+    position:fixed;z-index:10;bottom:0;top:auto;left:0;right:0;height:auto;
+    background:#ffffffed;backdrop-filter:blur(18px);
+    border-top:1px solid var(--line);padding:7px 8px calc(7px + env(safe-area-inset-bottom))
   }
-  .rightbar { display: none; }
-}
-
-@media (max-width: 680px) {
-  .app {
-    display: block;
-    padding: 12px;
-    padding-bottom: 85px;
-  }
-
-  .sidebar {
-    position: fixed;
-    z-index: 10;
-    bottom: 0;
-    top: auto;
-    left: 0;
-    right: 0;
-    height: auto;
-    background: #ffffffed;
-    backdrop-filter: blur(18px);
-    border-top: 1px solid var(--line);
-    padding: 7px 8px calc(7px + env(safe-area-inset-bottom));
-  }
-
-  .brand, .sidebar-bottom { display: none; }
-
-  .nav {
-    flex-direction: row;
-    justify-content: space-around;
-    gap: 2px;
-  }
-
-  .nav-item {
-    flex-direction: column;
-    justify-content: center;
-    gap: 4px;
-    padding: 8px 5px;
-    font-size: 10px;
-    border-radius: 10px;
-  }
-
-  .nav-item img, .nav-icon {
-    width: 22px;
-    height: 22px;
-    font-size: 19px;
-  }
-
-  .page-heading { font-size: 23px; }
-  .post { padding: 15px; }
+  .brand,.sidebar-bottom{display:none}
+  .nav{flex-direction:row;justify-content:space-around;gap:2px}
+  .nav-item{flex-direction:column;justify-content:center;gap:4px;padding:8px 5px;font-size:10px}
+  .nav-item img,.nav-icon{width:23px;height:23px;font-size:19px}
+  .page-heading{font-size:23px}
+  .post{padding:15px}
 }
 </style>
 </head>
-
 <body>
 <div class="app">
-
-  <aside class="sidebar">
-    <div class="brand">
-      <img src="logo.png" alt="NFO" onerror="this.style.display='none'">
-      <span>NFO</span>
+<aside class="sidebar">
+  <div class="brand"><img src="logo.png" alt="NFO" onerror="this.style.display='none'"><span>NFO</span></div>
+  <nav class="nav">
+    <button class="nav-item active" data-page="home"><span class="nav-icon">⌂</span>Главная</button>
+    <button class="nav-item" data-page="recommendations"><span class="nav-icon">✧</span>Рекомендации</button>
+    <button class="nav-item" data-page="subscriptions"><img src="pod.png" data-normal="pod.png" data-selected="pod_open.png" alt="">Подписки</button>
+    <button class="nav-item" data-page="profile"><img src="pro.png" data-normal="pro.png" data-selected="pro_open.png" alt="">Профиль</button>
+    <button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>Настройки</button>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="account-mini">
+      <div class="avatar" id="miniAvatar">?</div>
+      <div><div class="account-name" id="miniName">Гость</div><div class="account-handle" id="miniHandle">@guest</div></div>
     </div>
+  </div>
+</aside>
 
-    <nav class="nav">
-      <button class="nav-item active" data-page="home">
-        <span class="nav-icon">⌂</span>Главная
-      </button>
+<main>
+<section class="page active" id="home">
+  <h1 class="page-heading">Главная</h1>
+  <div id="feed"></div>
+</section>
+<section class="page" id="recommendations">
+  <h1 class="page-heading">Рекомендации</h1>
+  <div id="recommendationList"></div>
+</section>
+<section class="page" id="subscriptions">
+  <h1 class="page-heading">Подписки</h1>
+  <div id="subscriptionList"></div>
+</section>
+<section class="page" id="profile">
+  <h1 class="page-heading">Профиль</h1>
+  <div class="card profile-card">
+    <img class="profile-avatar" id="profileAvatar" alt="Аватар">
+    <h2 id="profileName">Гость</h2>
+    <div class="profile-handle" id="profileHandle">@guest</div>
+    <p id="profileDescription">Войди через Google, чтобы загрузить данные YouTube-канала.</p>
+  </div>
+  <h2 style="font-size:17px;margin:25px 0 15px">Мои публикации</h2>
+  <div id="myPosts"></div>
+</section>
+<section class="page" id="settings">
+  <h1 class="page-heading">Настройки</h1>
+  <div class="card post">
+    <h3>Аккаунт</h3>
+    <p style="font-size:13px;color:#85858b;line-height:1.6">Данные профиля загружаются из Google и YouTube. Изменение имени и описания внутри NFO отключено.</p>
+    <button class="google-button" onclick="signIn()">Войти через Google / YouTube</button>
+    <button class="google-button hidden" id="logoutButton" style="margin-top:10px" onclick="logout()">Выйти из аккаунта</button>
+  </div>
+  <div class="card post">
+    <h3>О NFO</h3>
+    <p style="font-size:13px;color:#85858b;line-height:1.6">NFO — место для публикаций, общения и новых знакомств.</p>
+    <p style="font-size:12px;color:#aaa">Версия интерфейса 1.1</p>
+  </div>
+</section>
+</main>
 
-      <button class="nav-item" data-page="recommendations">
-        <span class="nav-icon">✧</span>Рекомендации
-      </button>
-
-      <button class="nav-item" data-page="subscriptions">
-        <img src="pod.png" data-normal="pod.png" data-selected="pod_open.png" alt="">
-        Подписки
-      </button>
-
-      <button class="nav-item" data-page="profile">
-        <img src="pro.png" data-normal="pro.png" data-selected="pro_open.png" alt="">
-        Профиль
-      </button>
-
-      <button class="nav-item" data-page="settings">
-        <span class="nav-icon">⚙</span>Настройки
-      </button>
-    </nav>
-
-    <div class="sidebar-bottom">
-      <div class="account-mini">
-        <div class="avatar" id="miniAvatar">?</div>
-        <div class="account-info">
-          <div class="account-name" id="miniName">Гость</div>
-          <div class="account-handle" id="miniHandle">@guest</div>
-        </div>
-      </div>
-    </div>
-  </aside>
-
-  <main>
-
-    <!-- HOME -->
-    <section class="page active" id="home">
-      <h1 class="page-heading">Главная</h1>
-      <div id="feed"></div>
-    </section>
-
-    <!-- RECOMMENDATIONS -->
-    <section class="page" id="recommendations">
-      <h1 class="page-heading">Рекомендации</h1>
-      <div id="recommendationList"></div>
-    </section>
-
-    <!-- SUBSCRIPTIONS -->
-    <section class="page" id="subscriptions">
-      <h1 class="page-heading">Подписки</h1>
-      <div id="subscriptionList"></div>
-    </section>
-
-    <!-- PROFILE -->
-    <section class="page" id="profile">
-      <h1 class="page-heading">Профиль</h1>
-
-      <div class="card profile-card">
-        <img class="profile-avatar" id="profileAvatar" alt="Аватар">
-        <h2 id="profileName">Гость</h2>
-        <div class="profile-handle" id="profileHandle">@guest</div>
-        <p id="profileDescription">Войди через Google, чтобы загрузить информацию о своём YouTube-канале.</p>
-      </div>
-
-      <h2 style="font-size:17px;margin:25px 0 15px;">Мои публикации</h2>
-      <div id="myPosts"></div>
-    </section>
-
-    <!-- SETTINGS -->
-    <section class="page" id="settings">
-      <h1 class="page-heading">Настройки</h1>
-
-      <div class="card post">
-        <h3 style="margin-top:0">Аккаунт</h3>
-        <p style="font-size:13px;color:#85858b;line-height:1.6">
-          Данные профиля загружаются из подключённого Google-аккаунта и YouTube-канала.
-          Изменение имени и описания внутри NFO отключено.
-        </p>
-        <button class="google-button" onclick="signIn()">Войти через Google / YouTube</button>
-        <button class="google-button hidden" id="logoutButton" style="margin-top:10px" onclick="logout()">Выйти из аккаунта</button>
-      </div>
-
-      <div class="card post">
-        <h3 style="margin-top:0">О NFO</h3>
-        <p style="font-size:13px;color:#85858b;line-height:1.6">
-          NFO — место для публикаций, общения и новых знакомств.
-        </p>
-        <p style="font-size:12px;color:#aaa">Версия интерфейса 1.0</p>
-      </div>
-    </section>
-
-  </main>
-
-  <aside class="rightbar">
-    <div class="side-card">
-      <h3>Добро пожаловать в NFO</h3>
-      <p>Открывай новые профили, подписывайся на интересных людей и делись публикациями.</p>
-    </div>
-
-    <div class="side-card">
-      <h3>Аккаунт</h3>
-      <p id="rightAccountStatus">Ты просматриваешь NFO как гость.</p>
-      <button class="google-button" style="margin-top:13px" onclick="signIn()">Подключить YouTube</button>
-    </div>
-  </aside>
-
+<aside class="rightbar">
+  <div class="side-card"><h3>Добро пожаловать в NFO</h3><p>Открывай новые профили, подписывайся на интересных людей и делись публикациями.</p></div>
+  <div class="side-card"><h3>Аккаунт</h3><p id="rightAccountStatus">Ты просматриваешь NFO как гость.</p><button class="google-button" style="margin-top:13px" onclick="signIn()">Подключить YouTube</button></div>
+</aside>
 </div>
-
 <div class="toast" id="toast"></div>
 
 <script>
-/*
-  NFO — НАСТРОЙКА GOOGLE
+"use strict";
 
-  Вставь сюда свой OAuth Client ID из Google Cloud Console.
-  Client ID не является секретным ключом.
-*/
+/* ВСТАВЬ СВОЙ GOOGLE CLIENT ID */
 const GOOGLE_CLIENT_ID = "ВСТАВЬ_СЮДА_GOOGLE_CLIENT_ID";
 
-/*
-  ДЕМОНСТРАЦИОННЫЕ ДАННЫЕ
-
-  Эти профили и публикации нужны для проверки интерфейса.
-  В реальной NFO данные должны приходить из базы данных.
-*/
-
 const demoPeople = [
-  { id: "person1", name: "NFO Community", handle: "@nfo", avatar: "", description: "Сообщество NFO." },
-  { id: "person2", name: "Creator", handle: "@creator", avatar: "", description: "Творчество и идеи." },
-  { id: "person3", name: "Developer", handle: "@developer", avatar: "", description: "Разработка и технологии." }
+  {id:"person1",name:"NFO Community",handle:"@nfo",avatar:"",description:"Сообщество NFO."},
+  {id:"person2",name:"Creator",handle:"@creator",avatar:"",description:"Творчество и идеи."},
+  {id:"person3",name:"Developer",handle:"@developer",avatar:"",description:"Разработка и технологии."}
 ];
 
 const posts = [
-  {
-    id: "post1",
-    author: "NFO Community",
-    handle: "@nfo",
-    avatar: "",
-    text: "Добро пожаловать в NFO! Это демонстрационная публикация. Здесь будут появляться посты пользователей.",
-    image: "",
-    likes: 12,
-    comments: []
-  },
-  {
-    id: "post2",
-    author: "Creator",
-    handle: "@creator",
-    avatar: "",
-    text: "Новые идеи, новые проекты и новые возможности. ✨",
-    image: "",
-    likes: 5,
-    comments: []
-  }
+  {id:"post1",author:"NFO Community",handle:"@nfo",avatar:"",text:"Добро пожаловать в NFO! Это демонстрационная публикация.",image:"",likes:12,comments:[]},
+  {id:"post2",author:"Creator",handle:"@creator",avatar:"",text:"Новые идеи, новые проекты и новые возможности. ✨",image:"",likes:5,comments:[]}
 ];
 
 let currentUser = null;
-let followed = new Set(
-  JSON.parse(localStorage.getItem("nfo_followed") || "[]")
-);
+let followed = new Set(readStorage("nfo_followed",[]));
+let liked = new Set(readStorage("nfo_liked",[]));
+let commentData = readStorage("nfo_comments",{});
 
-let liked = new Set(
-  JSON.parse(localStorage.getItem("nfo_liked") || "[]")
-);
-
-let commentData = JSON.parse(
-  localStorage.getItem("nfo_comments") || "{}"
-);
-
-function toast(message) {
-  const element = document.getElementById("toast");
-  element.textContent = message;
+function readStorage(key,fallback){
+  try{
+    const value=localStorage.getItem(key);
+    return value===null?fallback:JSON.parse(value);
+  }catch(error){return fallback}
+}
+function saveStorage(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value))}
+  catch(error){toast("Не удалось сохранить данные в браузере.")}
+}
+function toast(message){
+  const element=document.getElementById("toast");
+  element.textContent=message;
   element.classList.add("show");
-  setTimeout(() => element.classList.remove("show"), 2400);
+  clearTimeout(toast.timer);
+  toast.timer=setTimeout(()=>element.classList.remove("show"),2400);
+}
+function safeText(value){
+  return String(value??"").replace(/[&<>"']/g,char=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[char]));
+}
+function avatarMarkup(person,size=42){
+  const name=safeText(person.name||"?");
+  if(person.avatar)return `<img class="avatar" style="width:${size}px;height:${size}px" src="${safeText(person.avatar)}" alt="">`;
+  return `<div class="avatar" style="width:${size}px;height:${size}px">${name.charAt(0).toUpperCase()}</div>`;
 }
 
-function safeText(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#039;"
-  })[char]);
-}
+/* НАВИГАЦИЯ — ОТДЕЛЬНЫЙ И НАДЁЖНЫЙ ОБРАБОТЧИК */
+function showPage(pageName){
+  const target=document.getElementById(pageName);
+  if(!target)return;
 
-function avatarMarkup(person, size = 38) {
-  const src = person.avatar || "";
-  const initial = safeText((person.name || "?").charAt(0).toUpperCase());
+  document.querySelectorAll(".page").forEach(page=>{
+    page.classList.remove("active");
+  });
+  target.classList.add("active");
 
-  if (src) {
-    return `<img class="avatar" style="width:${size}px;height:${size}px" src="${safeText(src)}" alt="">`;
-  }
-
-  return `<div class="avatar" style="width:${size}px;height:${size}px">${initial}</div>`;
-}
-
-/* NAVIGATION */
-
-function showPage(pageName) {
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.toggle("active", page.id === pageName);
+  document.querySelectorAll(".nav-item").forEach(button=>{
+    const active=button.dataset.page===pageName;
+    button.classList.toggle("active",active);
+    const image=button.querySelector("img[data-normal]");
+    if(image)image.src=active?image.dataset.selected:image.dataset.normal;
   });
 
-  document.querySelectorAll(".nav-item").forEach(button => {
-    const active = button.dataset.page === pageName;
-    button.classList.toggle("active", active);
-
-    const image = button.querySelector("img[data-normal]");
-    if (image) {
-      image.src = active ? image.dataset.selected : image.dataset.normal;
-    }
-  });
-
-  if (pageName === "subscriptions") renderSubscriptions();
-  if (pageName === "recommendations") renderRecommendations();
-  if (pageName === "profile") renderProfile();
+  if(pageName==="recommendations")renderRecommendations();
+  if(pageName==="subscriptions")renderSubscriptions();
+  if(pageName==="profile")renderProfile();
 }
 
-document.querySelectorAll(".nav-item").forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.page));
+document.querySelectorAll(".nav-item").forEach(button=>{
+  button.addEventListener("click",function(){
+    showPage(this.dataset.page);
+  });
 });
 
-/* POSTS */
-
-function renderFeed() {
-  const feed = document.getElementById("feed");
-
-  feed.innerHTML = posts.map(post => {
-    const comments = commentData[post.id] || post.comments || [];
-    const isLiked = liked.has(post.id);
-
+/* ПУБЛИКАЦИИ */
+function renderFeed(){
+  const feed=document.getElementById("feed");
+  feed.innerHTML=posts.map(post=>{
+    const comments=commentData[post.id]||post.comments||[];
+    const isLiked=liked.has(post.id);
     return `
-      <article class="card post" id="${post.id}">
-        <div class="post-top">
-          ${avatarMarkup({name: post.author, avatar: post.avatar})}
-          <div class="post-author">
-            <strong>${safeText(post.author)}</strong>
-            <small>${safeText(post.handle)} · NFO</small>
-          </div>
+    <article class="card post" id="${post.id}">
+      <div class="post-top">
+        ${avatarMarkup({name:post.author,avatar:post.avatar})}
+        <div class="post-author"><strong>${safeText(post.author)}</strong><small>${safeText(post.handle)} · NFO</small></div>
+      </div>
+      <div class="post-text">${safeText(post.text)}</div>
+      ${post.image?`<img class="post-image" src="${safeText(post.image)}" alt="">`:""}
+      <div class="post-actions">
+        <button class="action ${isLiked?"liked":""}" onclick="toggleLike('${post.id}')">${isLiked?"♥":"♡"} <span>${post.likes+(isLiked?1:0)}</span></button>
+        <button class="action" onclick="toggleComments('${post.id}')">◯ <span>${comments.length} комментариев</span></button>
+        <button class="action" onclick="sharePost('${post.id}')">↗ <span>Поделиться</span></button>
+      </div>
+      <div class="comments" id="comments-${post.id}">
+        <div id="comment-list-${post.id}">
+          ${comments.map(comment=>`<div class="comment"><div class="avatar">${safeText((comment.name||"?").charAt(0))}</div><div class="comment-content"><strong>${safeText(comment.name)}</strong>${safeText(comment.text)}</div></div>`).join("")}
         </div>
-
-        <div class="post-text">${safeText(post.text)}</div>
-
-        ${post.image ? `<img class="post-image" src="${safeText(post.image)}" alt="">` : ""}
-
-        <div class="post-actions">
-          <button class="action ${isLiked ? "liked" : ""}" onclick="toggleLike('${post.id}')">
-            ${isLiked ? "♥" : "♡"} <span>${post.likes + (isLiked ? 1 : 0)}</span>
-          </button>
-
-          <button class="action" onclick="toggleComments('${post.id}')">
-            ◯ <span>${comments.length} комментариев</span>
-          </button>
-
-          <button class="action" onclick="sharePost('${post.id}')">
-            ↗ <span>Поделиться</span>
-          </button>
-        </div>
-
-        <div class="comments" id="comments-${post.id}">
-          <div id="comment-list-${post.id}">
-            ${comments.map(comment => `
-              <div class="comment">
-                <div class="avatar">${safeText((comment.name || "?").charAt(0))}</div>
-                <div class="comment-content">
-                  <strong>${safeText(comment.name)}</strong>
-                  ${safeText(comment.text)}
-                </div>
-              </div>
-            `).join("")}
-          </div>
-
-          <form class="comment-form" onsubmit="addComment(event, '${post.id}')">
-            <input id="comment-input-${post.id}" placeholder="Написать комментарий..." maxlength="500" required>
-            <button class="small-button" type="submit">Отправить</button>
-          </form>
-        </div>
-      </article>
-    `;
+        <form class="comment-form" onsubmit="addComment(event,'${post.id}')">
+          <input id="comment-input-${post.id}" placeholder="Написать комментарий..." maxlength="500" required>
+          <button class="small-button" type="submit">Отправить</button>
+        </form>
+      </div>
+    </article>`;
   }).join("");
 }
-
-function toggleLike(postId) {
-  if (liked.has(postId)) liked.delete(postId);
-  else liked.add(postId);
-
-  localStorage.setItem("nfo_liked", JSON.stringify([...liked]));
+function toggleLike(id){
+  liked.has(id)?liked.delete(id):liked.add(id);
+  saveStorage("nfo_liked",[...liked]);
   renderFeed();
 }
-
-function toggleComments(postId) {
-  const element = document.getElementById("comments-" + postId);
-  element.classList.toggle("open");
+function toggleComments(id){
+  document.getElementById("comments-"+id)?.classList.toggle("open");
 }
-
-function addComment(event, postId) {
+function addComment(event,id){
   event.preventDefault();
-
-  if (!currentUser) {
-    toast("Сначала войди через Google.");
-    return;
-  }
-
-  const input = document.getElementById("comment-input-" + postId);
-  const text = input.value.trim();
-
-  if (!text) return;
-
-  if (!commentData[postId]) commentData[postId] = [];
-
-  commentData[postId].push({
-    name: currentUser.name,
-    text
-  });
-
-  localStorage.setItem("nfo_comments", JSON.stringify(commentData));
-
+  if(!currentUser){toast("Сначала войди через Google.");return}
+  const input=document.getElementById("comment-input-"+id);
+  const text=input.value.trim();
+  if(!text)return;
+  if(!commentData[id])commentData[id]=[];
+  commentData[id].push({name:currentUser.name,text});
+  saveStorage("nfo_comments",commentData);
   renderFeed();
-
-  document.getElementById("comments-" + postId).classList.add("open");
+  document.getElementById("comments-"+id)?.classList.add("open");
   toast("Комментарий добавлен.");
 }
-
-async function sharePost(postId) {
-  const url = location.href.split("#")[0] + "#" + postId;
-
-  try {
-    if (navigator.share) {
-      await navigator.share({ title: "NFO", url });
-    } else if (navigator.clipboard) {
-      await navigator.clipboard.writeText(url);
-      toast("Ссылка скопирована.");
-    } else {
-      toast("Копирование недоступно в этом браузере.");
-    }
-  } catch (error) {
-    if (error.name !== "AbortError") toast("Не удалось поделиться.");
-  }
+async function sharePost(id){
+  const url=location.href.split("#")[0]+"#"+id;
+  try{
+    if(navigator.share)await navigator.share({title:"NFO",url});
+    else if(navigator.clipboard){await navigator.clipboard.writeText(url);toast("Ссылка скопирована.")}
+    else toast("Копирование недоступно.");
+  }catch(error){if(error.name!=="AbortError")toast("Не удалось поделиться.")}
 }
 
-/* PEOPLE */
-
-function renderRecommendations() {
-  const list = document.getElementById("recommendationList");
-
-  const people = demoPeople.filter(person =>
-    !followed.has(person.id)
-  );
-
-  if (!people.length) {
-    list.innerHTML = `<div class="empty">Пока нет новых рекомендаций.</div>`;
-    return;
-  }
-
-  list.innerHTML = people.map(person => `
+/* РЕКОМЕНДАЦИИ И ПОДПИСКИ */
+function renderRecommendations(){
+  const list=document.getElementById("recommendationList");
+  const people=demoPeople.filter(person=>!followed.has(person.id));
+  list.innerHTML=people.length?people.map(person=>`
     <div class="card person">
       ${avatarMarkup(person)}
-      <div class="person-info">
-        <strong>${safeText(person.name)}</strong>
-        <small>${safeText(person.handle)}</small>
-      </div>
-      <button class="follow-button" onclick="toggleFollow('${person.id}')">
-        Подписаться
-      </button>
-    </div>
-  `).join("");
+      <div class="person-info"><strong>${safeText(person.name)}</strong><small>${safeText(person.handle)}</small></div>
+      <button class="follow-button" onclick="toggleFollow('${person.id}')">Подписаться</button>
+    </div>`).join(""):`<div class="empty">Пока нет новых рекомендаций.</div>`;
 }
-
-function renderSubscriptions() {
-  const list = document.getElementById("subscriptionList");
-
-  const people = demoPeople.filter(person =>
-    followed.has(person.id)
-  );
-
-  if (!people.length) {
-    list.innerHTML = `<div class="empty">У вас нет подписок.</div>`;
-    return;
-  }
-
-  list.innerHTML = people.map(person => `
+function renderSubscriptions(){
+  const list=document.getElementById("subscriptionList");
+  const people=demoPeople.filter(person=>followed.has(person.id));
+  list.innerHTML=people.length?people.map(person=>`
     <div class="card person">
       ${avatarMarkup(person)}
-      <div class="person-info">
-        <strong>${safeText(person.name)}</strong>
-        <small>${safeText(person.handle)}</small>
-      </div>
-      <button class="follow-button following" onclick="toggleFollow('${person.id}')">
-        Отписаться
-      </button>
-    </div>
-  `).join("");
+      <div class="person-info"><strong>${safeText(person.name)}</strong><small>${safeText(person.handle)}</small></div>
+      <button class="follow-button following" onclick="toggleFollow('${person.id}')">Отписаться</button>
+    </div>`).join(""):`<div class="empty">У вас нет подписок.</div>`;
 }
-
-function toggleFollow(personId) {
-  if (followed.has(personId)) {
-    followed.delete(personId);
-  } else {
-    followed.add(personId);
-  }
-
-  localStorage.setItem("nfo_followed", JSON.stringify([...followed]));
-
+function toggleFollow(id){
+  followed.has(id)?followed.delete(id):followed.add(id);
+  saveStorage("nfo_followed",[...followed]);
   renderRecommendations();
   renderSubscriptions();
 }
 
-/* PROFILE */
+/* ПРОФИЛЬ */
+function renderProfile(){
+  const name=currentUser?.name||"Гость";
+  document.getElementById("profileName").textContent=name;
+  document.getElementById("profileHandle").textContent=currentUser?.handle||"@guest";
+  document.getElementById("profileDescription").textContent=currentUser?.description||"Войди через Google, чтобы загрузить данные YouTube-канала.";
+  const avatar=document.getElementById("profileAvatar");
+  if(currentUser?.avatar){avatar.src=currentUser.avatar;avatar.style.display="block"}
+  else{avatar.removeAttribute("src")}
+  document.getElementById("myPosts").innerHTML='<div class="empty">У тебя пока нет публикаций.</div>';
+}
+function updateAccount(){
+  const name=currentUser?.name||"Гость";
+  document.getElementById("miniName").textContent=name;
+  document.getElementById("miniHandle").textContent=currentUser?.handle||"@guest";
+  const avatar=document.getElementById("miniAvatar");
+  avatar.innerHTML="";
+  if(currentUser?.avatar){
+    const img=document.createElement("img");
+    img.src=currentUser.avatar;
+    img.style.cssText="width:100%;height:100%;object-fit:cover;border-radius:50%";
+    avatar.appendChild(img);
+  }else avatar.textContent=currentUser?name.charAt(0).toUpperCase():"?";
+  document.getElementById("rightAccountStatus").textContent=currentUser?"Ты подключил Google-аккаунт.":"Ты просматриваешь NFO как гость.";
+  document.getElementById("logoutButton").classList.toggle("hidden",!currentUser);
+  renderProfile();
+}
 
-function renderProfile() {
-  const name = currentUser?.name || "Гость";
-  const handle = currentUser?.handle || "@guest";
+/* GOOGLE / YOUTUBE */
+function signIn(){
+  if(GOOGLE_CLIENT_ID==="ВСТАВЬ_СЮДА_GOOGLE_CLIENT_ID"){
+    toast("Сначала добавь Google Client ID в код.");return;
+  }
+  if(!window.google?.accounts?.oauth2){
+    toast("Google ещё загружается. Попробуй позже.");return;
+  }
+  const client=google.accounts.oauth2.initTokenClient({
+    client_id:GOOGLE_CLIENT_ID,
+    scope:"https://www.googleapis.com/auth/youtube.readonly",
+    callback:async response=>{
+      if(response.error){toast("Не удалось подключить Google.");return}
+      await loadYouTubeChannel(response.access_token);
+    }
+  });
+  client.requestAccessToken();
+}
+async function loadYouTubeChannel(token){
+  try{
+    const response=await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true",{
+      headers:{Authorization:"Bearer "+token}
+    });
+    if(!response.ok)throw new Error("YouTube API error");
+    const data=await response.json();
+    if(!data.items?.length){toast("YouTube-канал не найден.");return}
+    const snippet=data.items[0].snippet;
+    currentUser={
+      name:snippet.title||"Пользователь NFO",
+      handle:snippet.customUrl?"@"+snippet.customUrl.replace(/^@/,""):"@nfo_user",
+      avatar:snippet.thumbnails?.high?.url||snippet.thumbnails?.default?.url||"",
+      description:snippet.description||"YouTube-канал"
+    };
+    updateAccount();
+    toast("YouTube-канал подключён.");
+  }catch(error){
+    console.error(error);
+    toast("Не удалось получить данные YouTube.");
+  }
+}
+function logout(){
+  currentUser=null;
+  updateAccount();
+  toast("Ты вышел из аккаунта.");
+}
 
-  document.getElementById("profileName").textContent = name;
- 
+/* ЗАПУСК */
+renderFeed();
+renderRecommendations();
+renderSubscriptions();
+updateAccount();
+</script>
+</body>
+</html>
